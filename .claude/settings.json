@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "bash scripts/session-start.sh"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "type": "command",
+        "matcher": "Edit",
+        "command": "bash scripts/post-edit-check.sh \"$TOOL_FILE_PATH\""
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(flox activate*)",
+      "Bash(nvidia-smi*)",
+      "Bash(lspci*)",
+      "Bash(nvcc --version*)",
+      "Bash(cmake --version*)",
+      "Bash(gcc --version*)",
+      "Bash(python3 test_gpu.py*)",
+      "Bash(bash scripts/*)"
+    ]
+  }
+}
